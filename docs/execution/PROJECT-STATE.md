@@ -1,11 +1,11 @@
-﻿# Project state - durable identity and phase
+# Project state - durable identity and phase
 
-Status: Draft - owner review required | Revision: 0.4 | Date: 2026-12-17
+Status: Owner decisions recorded, foundation in progress | Revision: 0.5 | Date: 2026-12-17
 Writers: integration owner only. Operational detail lives in `docs/execution/context/CURRENT-STATE.md`.
-Revision 0.4 authorship: applied by the planner recovery session under explicit owner instruction on 2026-12-17: residual Figma gaps 1-2 closed as documented limitations, gaps 3 and 5 waived, gap 4 scoped; T2 creative-engineering research integrated into POC-PHASE, ASSET-PIPELINE, REFERENCE-LIBRARY and TDR-004/005/006; dependency pins re-verified (next/eslint-config-next 16.5.3). Integration owner to countersign on the next integration pass. Revision 0.3 recorded all 13 proposed TDRs. Revision 0.2 recorded the owner Design-First workflow decision. No gate, TDR or ledger status changed by any revision.
+Revision 0.5 (integration owner, 2026-12-17): countersigned Revision 0.4; recorded owner acceptance of the Judge CONDITIONAL GO direction; recorded owner decisions for gates A-H and TDR-001..TDR-013 (TDR-009 revised Rev 0.2, conditional only); recorded local Git baseline `3059489b723b4f30db80af73f4dcefcdc4752994` on branch `main`; recorded documentation corrections F-02/F-03/F-06/F-07/F-13/F-17/F-18/F-19/F-20 and separate remediation evidence; recorded T001 Foundation candidate `df03e7ea7d7c582a1442ab884aed5a7c5ca129f1` on branch `T001-builder-a`, awaiting independent Judge review. No gate/TDR condition is marked fulfilled except those verified in T001 evidence.
 
 ## Identity
-SENVADRO - cinematic agency website with services, outsourcing, portfolio, case studies, self-service indicative quotation, service requests, and a first-class admin dashboard (Phase 00.2 batch 2 scope). Phase Zero documentation pack plus Phase 00.1 engineering-harness hardening; Phase 00.2 product discovery, Design-First consolidation and implementation-readiness package complete, awaiting independent Judge review and owner approval.
+SENVADRO - cinematic agency website with services, outsourcing, portfolio, case studies, self-service indicative quotation, service requests, and a first-class admin dashboard (Phase 00.2 batch 2 scope). Phase Zero documentation pack plus Phase 00.1 engineering-harness hardening plus Phase 00.2 planning package complete. Independent Judge recommended CONDITIONAL GO. Owner accepted the direction and authorized the Git baseline and T001 Foundation.
 
 ## Authoritative pointers
 | Question | Read |
@@ -17,24 +17,24 @@ SENVADRO - cinematic agency website with services, outsourcing, portfolio, case 
 | How do agents work? | `docs/execution/AGENT-WORKFLOW.md`, `docs/execution/CONTINUITY-PROTOCOL.md` |
 | What is blocked right now? | `docs/execution/context/BLOCKERS.md` |
 | What happens next? | `docs/execution/context/NEXT-ACTIONS.md` |
+| What did the Judge find? | `docs/execution/reviews/pre-implementation/` (original findings preserved) |
+| What remediation evidence exists? | `docs/execution/reviews/pre-implementation/REMEDIATION-EVIDENCE.md` |
 | What did the owner decide in Phase 00.2? | `docs/discovery/PHASE-00.2-DECISION-PACK.md` |
 | What does the Judge review first? | `docs/execution/JUDGE-REVIEW-PACK.md` |
 
 ## Durable facts
-- All eight approval gates are Draft; no gate has been accepted by the owner. Gate state changes only in `APPROVAL-GATES.md`.
-- Thirteen TDRs (TDR-001...TDR-013) are Proposed, none accepted. TDR-001/007/008/011 carry Revision 0.2 outcomes reflecting captured owner direction; TDR-003 carries Revision 0.3 pinned versions; TDR-012 (authentication) and TDR-013 (analytics) were added by the consolidation pass. All remain Proposed pending independent Judge review.
-- Twenty-two task contracts exist (T001...T022); every ledger row is BLOCKED. The task graph (TASK-GRAPH Rev 0.2) additionally proposes T023-T037 (admin platform, all 12 modules) and POC-01..POC-05 with proposed dependency gates; LEDGER rows for these are added by the integration owner only at approval time.
-- Phase 00.2 batches 1 and 2 owner decisions are captured in `docs/discovery/PHASE-00.2-DECISION-PACK.md`; batch 2 revised eight stack-independent specs (PRD, SCOPE, QUOTATION-SPEC, USER-FLOWS, TDR-001/007/008/011) - all still Draft/Proposed. The consolidation session section (appended 2026-12-17) supersedes earlier inspection-blocked status.
-- Design-First workflow: steps 1-9 complete as documentation (direction, concepts, owner selection of combined V4/V5 synthesis, synthesis docs, Figma inspection read-only, asset export, storyboard/scene specs, design review pending, consolidation executed). Figma inspection is COMPLETE: FIGMA-MAP Rev 0.2 holds measured values with 5 residual gaps resolved by owner decision (2 closed via read-only inspection, 3 waived with rationale).
-- 39 verified reference assets exported to `assets/figma/` (zero SHA-256 duplicates) with manifest; no temporary Figma URLs committed; V4 animal imagery must not ship.
-- Owner acknowledged the implementation-readiness package (2026-12-17): planning direction and V4/V5 synthesis directionally approved; formal gate/TDR acceptance DEFERRED pending independent Judge review plus parallel Creative Engineering Research Agent findings.
-- Application source placeholders are empty; no framework, dependency, test or CI is installed. Application tests are NOT RUN by definition. Package pins were registry-verified (existence + peer compatibility) without installation.
-- No Git repository exists yet, so no baseline SHA, branch or worktree exists. All Git fields are `UNAVAILABLE - repository not initialized`.
+- Owner decisions recorded 2026-12-17: Gates A-H follow the Judge recommended direction (Gate B accepted; other gates accepted with conditions in `APPROVAL-GATES.md`). TDR-002, TDR-010, TDR-011 accepted; TDR-001, 003, 004, 005, 006, 007, 008, 012, 013 accepted with conditions; TDR-009 revised to Rev 0.2 and conditionally authorized (verification checklist not fulfilled; not unconditionally accepted). Conditions preserved in `docs/decisions/INDEX.md`.
+- Thirteen TDRs (TDR-001...TDR-013) exist with owner decisions recorded; conditions remain open items assigned to tasks/release. TDR-003 Rev 0.3 is the sole version authority.
+- Task graph (TASK-GRAPH Rev 0.2) covers T001-T037 and POC-01..05. LEDGER now has all rows; T001 is REVIEW (candidate `df03e7e`), all others BLOCKED.
+- Phase 00.2 batches 1 and 2 owner decisions are captured in `docs/discovery/PHASE-00.2-DECISION-PACK.md`.
+- Design-First workflow: V4/V5 synthesis is the approved creative direction; V5 photorealistic engineering artwork and cinematic motion; V4 editorial composition/typography/storytelling; original SENVADRO identity; eight-scene homepage journey; 40-keyframe storyboard; V4 animal imagery must not ship; Figma raster assets are visual references, not real-time 3D models. Owner approved documented Figma gap resolutions and scoped waivers. Production motion fidelity remains subject to browser POC evidence.
+- 43 verified reference assets exist in `assets/figma/` (13 screenshots, 13 v4, 17 v5) with manifest; no temporary Figma URLs; V4 animal imagery must not ship.
+- Git baseline exists locally: branch `main`, baseline SHA `3059489b723b4f30db80af73f4dcefcdc4752994`. No remote repository exists; nothing was pushed.
+- T001 Foundation candidate exists on branch `T001-builder-a` at `df03e7ea7d7c582a1442ab884aed5a7c5ca129f1` (worktree `.worktrees/T001-builder-a`), pending independent Judge review. Application scaffold/tests were created in T001 only; no homepage, backend or admin implementation.
 - Upstream skills are installed and offline-verified against `skills-lock.json` by `python scripts/skills/install_native.py --verify`.
-- Continuity system is active: protocol, templates, context files, per-role checkpoints/handoffs, two local skills and three commands.
 
 ## Phase history
 - Phase Zero: documentation pack drafted (2026-12-16), readiness audit returned CONDITIONALLY READY.
-- Phase 00.1: workflow defects remediated and continuity established (2026-12-17). Evidence in `docs/execution/context/CURRENT-STATE.md`.
-- Phase 00.2 (in progress): batches 1-2 owner decisions captured and stack-independent specs revised (2026-12-17). Batch 3 paused by owner for a Design-First workflow: (1) creative direction research, (2) high-fidelity visual concepts, (3) owner selection and approval, (4) complete UI/UX screen designs, (5) Figma design system and interactive prototype, (6) cinematic motion storyboard and scene specifications, (7) independent design review, (8) resume Batch 3 using the approved design artifacts, (9) consolidate technical architecture, TDRs, requirements and task graph, (10) three-agent implementation. Steps 1-6 and 9 executed as documentation on 2026-12-17 (FIGMA-MAP Rev 0.2, consolidation set, JUDGE-REVIEW-PACK); step 7 (independent design review) is the current gate; steps 8 and 10 not started.
-- Phase One starts only after owner acceptance of gates and an authorized Git baseline, and only after the Design-First workflow reaches step 9 consolidation with approved artifacts. This file does not authorize any of that.
+- Phase 00.1: workflow defects remediated and continuity established (2026-12-17).
+- Phase 00.2: batches 1-2 owner decisions, Design-First workflow steps 1-7 and 9, consolidation package, independent Judge final review (CONDITIONAL GO, Revision 0.2 review pack), owner acceptance of Judge direction and remediation corrections (2026-12-17).
+- Foundation transition (2026-12-17): local Git baseline created; Gate F baseline smoke checks recorded; T001 Foundation implemented as candidate on `T001-builder-a`; awaiting independent Judge review and owner merge decision.
