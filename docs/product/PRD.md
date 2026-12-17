@@ -1,0 +1,41 @@
+﻿# Product requirements
+
+Status: Draft - owner review required | Revision 0.2 | Date: 2026-12-17 (batch 2 owner decisions captured in docs/discovery/PHASE-00.2-DECISION-PACK.md; gate acceptance unchanged)
+
+## Scope and priorities
+P0: responsive homepage, services, portfolio, case-study pages, outsourcing page, quotation builder, service inquiry submission, contact, accessibility, SEO, motion fallback, plus the Admin Dashboard modules (FR-14 to FR-19) delivered incrementally by dependency and priority. P1: optional richer filters and multilingual publishing after confirmation. P2: customer portal, billing, contracts and real-time pricing integrations only by separate scope.
+
+| ID | Requirement | Acceptance signal |
+|---|---|---|
+| FR-01 | Explain company value and primary actions immediately | Hero contains accessible heading, service proposition, quote and work links |
+| FR-02 | Browse the three service pillars and every individual service | Pillars prominent on home; each service has outcome, deliverables, related services, own detail page and quote preselection; all services combinable in one quote |
+| FR-03 | Browse real projects | Published project entries show approved media, role and honest results; optional proof fields only where permissioned; missing fields hidden automatically; no invented proof; pre-SENVADRO work disclosed as individual contribution |
+| FR-04 | Compose a quotation (single or multi-service) | Multi-select services, dynamic service-specific conditional questions, features/complexity/timeline/engagement model selection, live summary, per-line priced vs manual-review status, editable review |
+| FR-05 | Receive an honest indicative outcome | Priced lines only where approved pricing rules exist; manual review is the default launch mode; never a misleading total; customer budget, system estimate and final approved quotation visually distinguished; currency and assumptions displayed |
+| FR-06 | Submit a service request | Server validates and recomputes; immutable schema/pricing snapshot stored; unique reference issued; confirmation email to customer and notification to administrators only after durable acceptance; no customer account; recoverable errors |
+| FR-07 | Explore outsourcing | Four engagement models (staff augmentation, dedicated project team, fixed-scope, ongoing maintenance/support) each with explanation, use cases and request CTA; engagement model selectable in the quote or "request guidance"; no unverified staffing claims |
+| FR-08 | Contact directly | Alternative short inquiry path; no forced quote completion |
+| FR-09 | Experience cinematic brand motion | Original ribbon scene, purposeful transitions, usable static fallback |
+| FR-10 | Navigate on any target device | Keyboard, touch, semantic links, responsive layouts, reduced motion |
+| FR-11 | Publish discoverable content | Metadata, canonical routes, sitemap, honest structured data |
+| FR-12 | Maintain content and pricing | Versioned content, quotation schemas and pricing rules; draft/publish with preview, explicit publish, version history, rollback, audit logs and cache invalidation; owner approval; no arbitrary runtime edits outside the CMS |
+| FR-13 | Protect lead data | Minimal collection, clear notice, server validation, abuse protection, restricted retention |
+| FR-14 | Secure admin access | Individual administrator accounts, email/password with mandatory TOTP 2FA, recovery codes, server sessions with expiry/revocation, CSRF protection, login rate limiting, secure recovery, authentication and admin audit logs, reauthentication for sensitive changes, server-side authorization on every protected endpoint, single Admin role with extensible RBAC, no public registration, no shared credentials, last-active-administrator protection; established authentication library, no custom cryptography; customers never need accounts |
+| FR-15 | Manage service requests and leads | Inbox with statuses New, Under Review, Awaiting Customer Information, Quotation Draft, Approved, Sent, Negotiation, Accepted/Won, Rejected/Lost, Cancelled; timestamps, status history, internal notes, responsible administrator; dashboard and database are the system of record, not email |
+| FR-16 | Review, approve and deliver quotations | Review requirements, request information, adjust scope and line items, prices/discounts, timelines, payment terms and T&Cs, save drafts, preview, approve explicitly, generate branded PDF, send to customer, create revised versions, download and resend; no final quotation sent without explicit administrator approval; immutable approved snapshots and revision history |
+| FR-17 | Manage website content | Structured in-house CMS in the dashboard: site text, homepage CTAs, services/categories, portfolio, about, outsourcing models, media, SEO titles/descriptions/social previews, navigation, contact details, section visibility/ordering - all without deployments; predefined validated section schemas; design system, typography, motion, WebGL, components and accessibility cannot be broken by content edits |
+| FR-18 | Configure catalog, quotation questions and pricing | Create/edit/reorder service questions with required/optional fields, answers and feature selections, conditional visibility, dependencies, activate/deactivate, wizard preview and versioned schemas; configure features/add-ons, budget ranges, currencies (USD default; optional EUR, GBP, EGP, SAR, AED), fixed prices, estimated ranges, feature-based pricing, complexity multipliers, discounts and per-service enable/disable of automatic pricing; manual review remains default until approved rules are published; submission snapshots preserved |
+| FR-19 | Measure business and conversion performance | First-party privacy-safe analytics: requests by service/category/engagement model, qualified leads, approved and delivered quotations, won/lost, acceptance rate, response time, quotation values grouped by currency; quotation funnel with abandonment; optional consent-aware traffic analytics via an abstracted provider (Plausible or Umami to evaluate); aggregated CSV export; date filters and comparisons; no PII sent to external providers; no fingerprinting or session recording; core dashboard operational without the external provider; no fabricated data |
+
+## Non-functional requirements
+NFR-01: WCAG 2.2 AA target for public site and dashboard; manual and automated checks. NFR-02: target good Core Web Vitals (LCP <=2.5s, INP <=200ms, CLS <=0.1 at field p75) on the public site; lab proxies and device matrix before launch. NFR-03: progressive enhancement; content usable if 3D or JS fails (interactive quotation gets explicit alternate contact). NFR-04: scoped modules with explicit contracts, typed domain logic, reproducible builds; dashboard modules independent and testable. NFR-05: no secrets in browser or Git, no PII in analytics. NFR-06: dashboard prioritizes productivity, clarity and ease of use - premium and responsive but no decorative animation dependency; loading, empty, error and success states everywhere; audit history for important changes; no enterprise ERP/CRM complexity.
+
+## Edge cases
+Unsupported GPU, reduced motion, offline/network error, empty portfolio, unknown price, incomplete pricing (manual review, no misleading total), stale catalog or schema version, quote reload, invalid form, duplicate submission, server rejection, mobile keyboard, slow connection, browser back, email delivery failure (request persists; delivery recorded as failed), external analytics provider unavailable, last-administrator protection, budget declined or undisclosed.
+
+## Open decisions
+Approved logo/vector, legal notice, content owner sign-off on captured batch 1/2 responses, hosting account, database provider, transactional email provider, PDF rendering approach, analytics provider choice, privacy owner, retention policy, pricing rules content (none approved today). See stakeholder questions, decision pack and TDRs.
+
+## Reference basis
+- [spec](https://github.com/github/spec-kit/blob/main/templates/spec-template.md) - guidance, not copied content.
+- [checklist](https://github.com/github/spec-kit/blob/main/templates/checklist-template.md) - guidance, not copied content.

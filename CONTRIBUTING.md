@@ -1,0 +1,2 @@
+# Contribution policy
+Start only from approved task/plan and base SHA. Use a dedicated branch/worktree, confirm paths, keep changes small and isolated. Follow approved design and architecture contracts. Run actual tests and capture evidence. PR references task and exact SHA; independent judge reviews without edits, builder fixes findings. Finalizer integrates sequentially and verifies; owner approves merge/release. No force push, destructive cleanup, secrets, unapproved packages or fabricated work/prices. Report blockers rather than declaring success. See execution docs.

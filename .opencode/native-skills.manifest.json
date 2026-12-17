@@ -1,0 +1,174 @@
+{
+  "schema": 1,
+  "sources": [
+    {
+      "repo": "obra/superpowers",
+      "skills": [
+        {
+          "name": "brainstorming",
+          "paths": [
+            "skills/brainstorming"
+          ]
+        },
+        {
+          "name": "writing-plans",
+          "paths": [
+            "skills/writing-plans"
+          ]
+        },
+        {
+          "name": "executing-plans",
+          "paths": [
+            "skills/executing-plans"
+          ]
+        },
+        {
+          "name": "systematic-debugging",
+          "paths": [
+            "skills/systematic-debugging"
+          ]
+        },
+        {
+          "name": "test-driven-development",
+          "paths": [
+            "skills/test-driven-development"
+          ]
+        },
+        {
+          "name": "requesting-code-review",
+          "paths": [
+            "skills/requesting-code-review"
+          ]
+        },
+        {
+          "name": "receiving-code-review",
+          "paths": [
+            "skills/receiving-code-review"
+          ]
+        },
+        {
+          "name": "using-git-worktrees",
+          "paths": [
+            "skills/using-git-worktrees"
+          ]
+        },
+        {
+          "name": "verification-before-completion",
+          "paths": [
+            "skills/verification-before-completion"
+          ]
+        },
+        {
+          "name": "finishing-a-development-branch",
+          "paths": [
+            "skills/finishing-a-development-branch"
+          ]
+        },
+        {
+          "name": "dispatching-parallel-agents",
+          "paths": [
+            "skills/dispatching-parallel-agents"
+          ]
+        },
+        {
+          "name": "subagent-driven-development",
+          "paths": [
+            "skills/subagent-driven-development"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "skills": [
+        {
+          "name": "ui-ux-pro-max",
+          "paths": [
+            ".opencode/skills/ui-ux-pro-max",
+            ".claude/skills/ui-ux-pro-max",
+            ".agents/skills/ui-ux-pro-max",
+            "skills/ui-ux-pro-max",
+            "src/ui-ux-pro-max"
+          ],
+          "required": [
+            "scripts/search.py",
+            "data"
+          ],
+          "supplement_from": [
+            "src/ui-ux-pro-max",
+            "cli/assets"
+          ],
+          "supplement": [
+            "data",
+            "scripts",
+            "references"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "anthropics/skills",
+      "skills": [
+        {
+          "name": "frontend-design",
+          "paths": [
+            "skills/frontend-design"
+          ]
+        },
+        {
+          "name": "webapp-testing",
+          "paths": [
+            "skills/webapp-testing"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "vercel-labs/agent-skills",
+      "skills": [
+        {
+          "name": "vercel-react-best-practices",
+          "paths": [
+            "skills/react-best-practices",
+            "skills/vercel-react-best-practices"
+          ],
+          "required": [
+            "rules"
+          ]
+        },
+        {
+          "name": "vercel-composition-patterns",
+          "paths": [
+            "skills/composition-patterns",
+            "skills/vercel-composition-patterns"
+          ]
+        },
+        {
+          "name": "web-design-guidelines",
+          "paths": [
+            "skills/web-design-guidelines"
+          ]
+        },
+        {
+          "name": "vercel-react-view-transitions",
+          "paths": [
+            "skills/react-view-transitions",
+            "skills/vercel-react-view-transitions"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "vercel-labs/web-interface-guidelines",
+      "references": [
+        "command.md"
+      ]
+    },
+    {
+      "repo": "github/spec-kit",
+      "references": [
+        "templates"
+      ]
+    }
+  ]
+}

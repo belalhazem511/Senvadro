@@ -1,0 +1,44 @@
+# dependencies and build outputs
+node_modules/
+.next/
+.astro/
+dist/
+out/
+coverage/
+.turbo/
+.cache/
+*.tsbuildinfo
+.vercel/
+
+# environment and credentials (never commit secrets)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*.json
+secrets*.json
+.credentials/
+
+# private local configuration and backups
+*.backup
+.skill-backup-*/
+opencode.jsonc.backup
+
+# temporary fixtures and caches
+*.tmp
+.tmp/
+tmp/
+temp/
+wt-fixture/
+
+# test/report outputs
+playwright-report/
+test-results/
+*.log
+.DS_Store
+
+# worktrees
+.worktrees/

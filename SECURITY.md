@@ -1,0 +1,2 @@
+# Security reporting
+Security contact and disclosure process are pending owner confirmation; do not publish a fictional email. Report suspected issues privately to the designated project owner, not public issues, and avoid sharing secrets or personal lead data. Provide affected version, safe reproduction and impact. Test only owned local/staging systems. Follow docs/architecture/SECURITY.md and docs/testing/SECURITY-CHECKLIST.md. Production launch requires a verified private reporting channel.

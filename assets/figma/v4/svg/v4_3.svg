@@ -1,0 +1,33 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="117" height="107.892" viewBox="0 0 117 107.892" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="ribbon-symbol">
+<path id="left-fold-shape" d="M24.3469 32.0697C17.616 31.8728 9.49952 34.4471 4.94661 38.8006C0.9868 42.5636 0 45.9328 0 49.8876C0 60.5783 10.0951 68.3112 24.3494 68.3112H60.3764L30.2854 42.3642C26.3281 39 24.3469 35.4364 24.3469 32.0697Z" fill="url(#paint0_radial_0_62)"/>
+<path id="right-fold-shape" d="M59.3871 39.5931H93.2411C106.307 39.5931 116.995 48.3027 116.995 59.3896C116.995 68.4954 108.089 73.6439 95.8128 73.8408C95.616 70.4766 92.6455 66.913 88.8851 63.7457L59.3871 39.5931Z" fill="url(#paint1_radial_0_62)"/>
+<path id="top-ribbon" d="M116.798 0H57.994C52.2524 0 46.5133 2.57426 42.5535 5.93846L8.51019 34.2477C4.35352 37.6144 1.77927 42.1673 0.393709 46.7202C3.3642 37.6144 13.265 32.2691 24.3469 32.2691H69.4848C75.2238 32.2691 81.1648 29.6948 85.7177 25.735L116.798 0Z" fill="url(#paint2_linear_0_62)"/>
+<path id="bottom-ribbon" d="M3.3642 107.892H58.9909C65.7218 107.892 71.4634 105.317 76.2157 101.36L109.28 74.8327C114.625 70.4766 117 65.3281 117 59.3896C117 67.9023 107.697 73.6439 95.8179 73.6439H56.4191C49.6882 73.6439 43.9466 75.822 38.7981 79.9786L3.3642 107.892Z" fill="url(#paint3_linear_0_62)"/>
+</g>
+<defs>
+<radialGradient id="paint0_radial_0_62" cx="0" cy="0" r="1" gradientTransform="matrix(41.178 0 -13.177 -34.1778 25.7105 32.6106)" gradientUnits="userSpaceOnUse">
+<stop stop-color="#0F7F00"/>
+<stop offset="0.25" stop-color="#52AB0E"/>
+<stop offset="0.53" stop-color="#A0E519"/>
+<stop offset="0.82" stop-color="#D0F91F"/>
+<stop offset="1" stop-color="#E2FC22"/>
+</radialGradient>
+<radialGradient id="paint1_radial_0_62" cx="0" cy="0" r="1" gradientTransform="matrix(40.1862 0 13.6633 -35.3638 95.695 73.4834)" gradientUnits="userSpaceOnUse">
+<stop stop-color="#2B8F07"/>
+<stop offset="0.35" stop-color="#85D615"/>
+<stop offset="0.7" stop-color="#BEF51D"/>
+<stop offset="1" stop-color="#DEFC24"/>
+</radialGradient>
+<linearGradient id="paint2_linear_0_62" x1="26.477" y1="5.10309" x2="82.8986" y2="37.1753" gradientUnits="userSpaceOnUse">
+<stop stop-color="#E7FB20"/>
+<stop offset="0.5" stop-color="#CBFA22"/>
+<stop offset="1" stop-color="#B0FA27"/>
+</linearGradient>
+<linearGradient id="paint3_linear_0_62" x1="29.4096" y1="67.0039" x2="82.8608" y2="95.9062" gradientUnits="userSpaceOnUse">
+<stop stop-color="#E5FB1F"/>
+<stop offset="0.5" stop-color="#CCFA23"/>
+<stop offset="1" stop-color="#B2FA26"/>
+</linearGradient>
+</defs>
+</svg>
