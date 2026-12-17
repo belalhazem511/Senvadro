@@ -1,0 +1,17 @@
+name: Release
+
+# Manual only. No deployment is performed by this workflow.
+# Production release requires TDR-009 hosting verification, T018/T019,
+# release checks and explicit owner approval.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  status:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Release workflow is not a deployment
+        run: echo "Release workflow is not configured for deployment; owner approval and TDR-009 conditions are required."

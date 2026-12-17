@@ -1,0 +1,16 @@
+name: Visual QA
+
+# Foundation placeholder made valid in T001. Visual regression and signed-off
+# frame checks are populated by T017/T018 with owner-approved baselines.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  status:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Visual QA workflow not yet configured
+        run: echo "Visual QA workflow is defined by assigned tasks; no visual checks are claimed here."
