@@ -1,0 +1,17 @@
+name: Security
+
+# Foundation placeholder made valid in T001. Full security checks
+# (dependency audit policy, secret scanning, auth checks) are populated by
+# the security-related tasks before enabling on push.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  status:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Security workflow not yet configured
+        run: echo "Security workflow is defined by assigned tasks; no checks are claimed here."
