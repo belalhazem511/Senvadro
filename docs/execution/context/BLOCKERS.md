@@ -1,6 +1,6 @@
 # Blockers — open impediments
 
-Status: Revision 0.2 | Updated: 2026-12-17 | Writers: integration owner only
+Status: Revision 0.3 | Updated: 2026-12-17 | Writers: integration owner only
 Authoritative for gate state: `docs/execution/APPROVAL-GATES.md`. Authoritative for task status: `docs/execution/LEDGER.md`.
 
 ## Open / tracked blockers
@@ -15,6 +15,7 @@ Authoritative for gate state: `docs/execution/APPROVAL-GATES.md`. Authoritative 
 | BLK-06 | Continuity smoke tests: baseline subset PASS on real repository (clean status, in-tree worktree, duplicate-branch refusal, uncommitted change preservation). Remaining tests need genuine two-terminal/compaction/live-interruption conditions and are NOT RUN | integration owner | Run when the genuine condition exists; keep NOT RUN until then | `REMEDIATION-EVIDENCE.md` Gate F section |
 | BLK-07 | Model IDs are free-tier and volatile; no model is pinned, so evidence must always record the model actually used | integration owner | Record model per checkpoint; pin only if owner later selects a stable provider | `CURRENT-STATE.md` |
 | BLK-08 | T001 candidate awaits independent Judge review; CODEOWNERS and T001 Judge verdict are open before T001 can be VERIFIED | Judge / owner | Judge reviews candidate `df03e7ea7d7c582a1442ab884aed5a7c5ca129f1`; owner merge decision | `evidence/T001/JUDGE-HANDOFF.md` |
+| BLK-09 | OBL-01 (Judge J-03, owner accepted 2026-12-17): module-boundary contract tests cover only part of `MODULE-BOUNDARIES.md` Rev 0.2; negative cases and full rule map are required before feature implementation | next foundation/feature builder; planner assigns | Expand `tests/contracts/module-boundaries.test.ts` (full module rows, negative fixtures for prohibited edges, remove redundant ternary at old lines 138-139) before feature work starts | `evidence/T001/judge-review.md` J-03; `docs/execution/LEDGER.md` OBL-01 |
 
 ## Resolved during Phase 00.1 (summary, not reopened here)
 - Worktree vs `external_directory` conflict, unpinned `/implement`, duplicate permission rules, stale upstream-installation statements, skill advertisement gap, unenforced skill/network/subagent policy, shared quotation contract ambiguity, role-versus-path ownership ambiguities: see Revision 0.1 history in Git or `docs/execution/PHASE-00.1-REPORT.md`.

@@ -1,7 +1,7 @@
 ﻿# TDR-003 - Framework and tooling
 
-Status: Owner accepted with conditions (2026-12-17) | Revision 0.3 | Date: 2026-12-17
-Owner decision (2026-12-17): ACCEPT WITH CONDITIONS per independent Judge TDR review; conditions recorded in docs/decisions/INDEX.md.
+Status: Owner accepted with conditions (2026-12-17) | Revision 0.4 | Date: 2026-12-17
+Owner decision (2026-12-17): ACCEPT WITH CONDITIONS per independent Judge TDR review; conditions recorded in docs/decisions/INDEX.md. Revision 0.4 (owner accepted 2026-12-17, after independent T001 Judge review): `@types/node 24.19.5` added to the approved tooling pin table (Judge J-02); ESLint 10 nested-plugin peer warning recorded as an accepted tooling risk (Judge J-01). No package version or dependency-resolution change was made.
 
 ## Context and drivers
 SEO, small initial payload, interactive quote, 3D, hosting. Project vision and PRD are authoritative. Revision 0.2: the marketing-only framing is superseded - the approved scope now includes a first-class admin platform (12 modules: auth with TOTP 2FA, request lifecycle, quotation management, CMS with versioning, pricing rules, analytics) requiring server rendering, authenticated server routes, session handling, database access, PDF generation, transactional email and background jobs. Revision 0.3: package versions are now pinned after official-doc research on 2026-12-17 (owner brief section 10); the pinning placeholder from Revision 0.2 is resolved.
@@ -26,6 +26,7 @@ This TDR is the sole version authority for package pins. Other documents must re
 | @types/three | 0.187.0 | npm registry | Keep in lockstep with three |
 | @types/react | 19.3.4 | npm registry | TS >=5.6 |
 | @types/react-dom | 19.3.0 | npm registry | peer @types/react ^19.3.0 |
+| @types/node | 24.19.5 | npm registry (verified 2026-12-17) | Dev-only tooling types (exact pin, matches Node 24 floor; TS >=5.6). Added to pin table in Rev 0.4 per Judge J-02; required by Node API imports in tests |
 | lenis | 1.3.31 | github.com/darkroomengineering/lenis; npm registry | Current package name is lenis; @studio-freight/lenis is deprecated. Conditional adoption only (TDR-005): native scroll stays authoritative unless POC evidence says otherwise |
 | eslint | 10.17.0 | npm registry | Flat config only (eslint.config.mjs); Node ^20.19 / ^22.13 / >=24 |
 | eslint-config-next | 16.5.3 | npm registry (verified 2026-12-17) | Version-locked to next; peer eslint >=9 (v16.4+ supports ESLint 10); bumps react-hooks rules to v7 |
@@ -39,6 +40,7 @@ Research risks to re-check at implementation start:
 - Next 16 breaking changes: Turbopack default, async params/cookies, middleware to proxy, next lint removed.
 - Next 16 no longer overrides scroll-behavior during navigation - relevant to Lenis/GSAP; wire lenis.on scroll to ScrollTrigger.update plus gsap.ticker if Lenis is adopted.
 - ESLint 10 flat config only; react-hooks v7 rules (e.g. set-state-in-effect) may fail code that passed on Next 15.
+- **Accepted tooling risk (Judge J-01, owner accepted 2026-12-17):** `eslint@10.17.0` is peer-invalid against nested `eslint-plugin-import@2.32.0`, `eslint-plugin-jsx-a11y@6.10.2` and `eslint-plugin-react@7.37.5` installed by `eslint-config-next@16.5.3` (their peer ranges stop at ESLint 9). `npm ci` exits 0 with `ERESOLVE overriding peer dependency` warnings; `npm ls --all` exits 1 with `ELSPROBLEMS`; `npm run lint` exits 0 and rules are active. Do not downgrade ESLint or change dependency resolution without an owner decision. Monitor upstream plugin support and re-check at the revisit trigger.
 - R3F peer caps react <19.4 - a future React 19.4 breaks fiber until a peer update.
 - three and @types/three must move in lockstep; drei depends on three-stdlib which may lag brand-new three APIs.
 - Re-verify all pins against official sources at T001; versions are dated evidence, not eternal truth.
@@ -51,6 +53,10 @@ Prototype server-rendered public page, quote endpoint, admin session login with 
 
 ## Revisit trigger
 New scope, failed prototype, changed provider/requirements, measurable quality regression, or a new minor/major release of a pinned package that changes the documented risks above.
+
+## Revision history
+- Revision 0.4 (2026-12-17): added `@types/node 24.19.5` to approved tooling pins (J-02) and recorded the accepted ESLint 10 nested-plugin peer metadata risk (J-01); no version changed.
+- Revision 0.3 (2026-12-17): package pins researched and recorded.
 
 ## Reference basis
 - [MADR](https://github.com/adr/madr/blob/develop/template/adr-template.md) - guidance, not copied content.

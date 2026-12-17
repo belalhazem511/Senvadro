@@ -1,6 +1,6 @@
 # Decision register
 
-Status: Owner decisions recorded 2026-12-17 | Revision: 0.3 | Date: 2026-12-17
+Status: Owner decisions recorded 2026-12-17 | Revision: 0.4 | Date: 2026-12-17
 Authority: the owner records acceptance here with date, revision and evidence. Independent Judge recommendations are preserved in `docs/execution/reviews/pre-implementation/TDR-REVIEW.md`; Judge findings were not edited.
 
 ## TDR states
@@ -9,7 +9,7 @@ Authority: the owner records acceptance here with date, revision and evidence. I
 |---|---|---|---|
 | [TDR-001](TDR-001-database.md) | Database and lead persistence | Owner accepted with conditions | Rev 0.2 |
 | [TDR-002](TDR-002-execution-ledger.md) | Execution ledger | Owner accepted | Rev 0.1 |
-| [TDR-003](TDR-003-framework.md) | Framework and tooling | Owner accepted with conditions (sole version authority) | Rev 0.3 |
+| [TDR-003](TDR-003-framework.md) | Framework and tooling | Owner accepted with conditions (sole version authority) | Rev 0.4 |
 | [TDR-004](TDR-004-rendering.md) | Rendering strategy | Owner accepted with conditions | Rev 0.2 |
 | [TDR-005](TDR-005-motion-engine.md) | Motion engine | Owner accepted with conditions | Rev 0.2 |
 | [TDR-006](TDR-006-3d-engine.md) | 3D rendering engine | Owner accepted with conditions | Rev 0.2 |
@@ -45,7 +45,17 @@ Owner decision basis: acceptance of the independent Judge CONDITIONAL GO recomme
 - Revised to Rev 0.2 (2026-12-17) with an explicit hosting verification checklist (adapter/runtime support, preview noindex, domain/TLS, region, quotas, limits, cost, privacy/data, backups/rollback, headers/security, CI/release flow).
 - Owner authorization is recorded SEPARATELY as conditional: hosting verification requirements must be satisfied before deployment / T019. TDR-009 is NOT marked unconditionally accepted. No paid hosting provider was selected and no commercial decision was invented. (The original status model had no conditional-acceptance state; this separate record avoids silently marking conditions fulfilled.)
 
+## Owner decision record — T001 Judge verdict (2026-12-17)
+The owner accepted the independent Judge verdict on T001 Foundation candidate `df03e7ea7d7c582a1442ab884aed5a7c5ca129f1`: **PASS WITH NON-BLOCKING NOTES** (`evidence/T001/judge-review.md`). No BLOCKER or HIGH findings. Disposition of the non-blocking notes:
+- **J-01 (MEDIUM, accepted)** — ESLint 10 nested-plugin peer warning recorded in TDR-003 Rev 0.4 as an accepted tooling risk. ESLint is not downgraded; dependency resolution is not modified.
+- **J-02 (LOW, accepted)** — `@types/node 24.19.5` added to the TDR-003 Rev 0.4 approved tooling pin table.
+- **J-03 (LOW, accepted as a traceable obligation)** — module-boundary contract tests must be expanded with negative cases before feature implementation; tracked as `OBL-01` in `docs/execution/LEDGER.md` and `BLK-09` in `docs/execution/context/BLOCKERS.md`.
+- **CODEOWNERS** — the documented limitation is preserved: `.github/CODEOWNERS` remains empty because no authorized owner handles exist (BLK-04 open).
+- **Manual-only CI workflows** — the explicit limitation is preserved: `security.yml`, `visual-qa.yml` and `release.yml` are non-deploying stubs; only `ci.yml` is the real CI workflow. GitHub-hosted execution remains NOT RUN (no remote, no push).
+- **Deferred items** — BLK-06 live conditions, POC-01..05, performance claims and deployment remain NOT RUN/open; no deferred condition is marked fulfilled.
+
 ## Revision history
+- Revision 0.4 (2026-12-17): owner accepted T001 Judge verdict and recorded dispositions J-01/J-02/J-03; TDR-003 advanced to Rev 0.4 (pin table adds `@types/node`, ESLint peer risk noted).
 - Revision 0.3 (2026-12-17): owner decisions recorded for TDR-001..TDR-013; TDR-009 revised Rev 0.2 and conditionally authorized; conditions preserved.
 - Revision 0.2: TDR-012 and TDR-013 added; TDR-003 advanced to Rev 0.3.
 - Revision 0.1: initial register.

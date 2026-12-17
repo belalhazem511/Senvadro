@@ -1,6 +1,6 @@
 # T002 — Design Tokens
 
-Status: Planned — not authorized | Revision: 0.1 | Date: 2026-12-16
+Status: Authorized by owner 2026-12-17 — implementation by builder-b | Revision: 0.1 | Date: 2026-12-16
 
 ## Contract
 Status: BLOCKED — Phase Zero approval required. Proposed owner: B. Requirements: FR-10; NFR-01. Prerequisites: T001.
