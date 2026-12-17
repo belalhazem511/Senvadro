@@ -1,6 +1,6 @@
 # Project state - durable identity and phase
 
-Status: Owner decisions recorded, foundation in progress | Revision: 0.5 | Date: 2026-12-17
+Status: Owner decisions recorded, T001 integrated | Revision: 0.6 | Date: 2026-12-17
 Writers: integration owner only. Operational detail lives in `docs/execution/context/CURRENT-STATE.md`.
 Revision 0.5 (integration owner, 2026-12-17): countersigned Revision 0.4; recorded owner acceptance of the Judge CONDITIONAL GO direction; recorded owner decisions for gates A-H and TDR-001..TDR-013 (TDR-009 revised Rev 0.2, conditional only); recorded local Git baseline `3059489b723b4f30db80af73f4dcefcdc4752994` on branch `main`; recorded documentation corrections F-02/F-03/F-06/F-07/F-13/F-17/F-18/F-19/F-20 and separate remediation evidence; recorded T001 Foundation candidate `df03e7ea7d7c582a1442ab884aed5a7c5ca129f1` on branch `T001-builder-a`, awaiting independent Judge review. No gate/TDR condition is marked fulfilled except those verified in T001 evidence.
 
@@ -32,6 +32,9 @@ SENVADRO - cinematic agency website with services, outsourcing, portfolio, case 
 - Git baseline exists locally: branch `main`, baseline SHA `3059489b723b4f30db80af73f4dcefcdc4752994`. No remote repository exists; nothing was pushed.
 - T001 Foundation candidate exists on branch `T001-builder-a` at `df03e7ea7d7c582a1442ab884aed5a7c5ca129f1` (worktree `.worktrees/T001-builder-a`), pending independent Judge review. Application scaffold/tests were created in T001 only; no homepage, backend or admin implementation.
 - Upstream skills are installed and offline-verified against `skills-lock.json` by `python scripts/skills/install_native.py --verify`.
+
+## Revision 0.6 (integration owner, 2026-12-17)
+Owner accepted the T001 Judge verdict (PASS WITH NON-BLOCKING NOTES) and authorized local T001 integration and T002 implementation. Recorded dispositions J-01/J-02 (TDR-003 Rev 0.4) and J-03 (OBL-01/BLK-09). Merged reviewed candidate `df03e7e` into `main` at `76cd40cf12a2cc0cc523d11f5d8974eacb72e8ba`, preserving `540b278` and `f256b8b`; integrated verification PASS (`evidence/T001/INTEGRATION-REPORT.md`). No push, no remote, no release. Deferred conditions remain open.
 
 ## Phase history
 - Phase Zero: documentation pack drafted (2026-12-16), readiness audit returned CONDITIONALLY READY.

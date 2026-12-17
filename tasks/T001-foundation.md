@@ -1,6 +1,6 @@
 # T001 — Foundation
 
-Status: Planned — not authorized | Revision: 0.1 | Date: 2026-12-16
+Status: Integrated into local main 2026-12-17 — VERIFIED (integrated head `76cd40cf12a2cc0cc523d11f5d8974eacb72e8ba`; Judge verdict accepted; no push) | Revision: 0.1 | Date: 2026-12-16
 
 ## Contract
 Status: BLOCKED — Phase Zero approval required. Proposed owner: A. Requirements: NFR-04; FR-12. Prerequisites: Gate A–H approval and accepted relevant TDRs.

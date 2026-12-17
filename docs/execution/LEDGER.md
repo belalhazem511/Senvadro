@@ -1,18 +1,18 @@
 # Execution ledger
 
-Status: Active — owner decisions recorded | Revision: 0.2 | Date: 2026-12-17
+Status: Active — T001 integrated; T002 in progress | Revision: 0.3 | Date: 2026-12-17
 Writers: integration owner only (sole writer).
 Branch: main. Baseline SHA: `3059489b723b4f30db80af73f4dcefcdc4752994`.
 
 ## Current state
-Owner accepted the independent Judge CONDITIONAL GO direction on 2026-12-17 and authorized the Git baseline and T001 Foundation. Gates A-H and TDR-001..TDR-013 carry owner decisions (see `APPROVAL-GATES.md`, `docs/decisions/INDEX.md`); conditional requirements remain open and are not marked fulfilled. Baseline created 2026-12-17. No task is VERIFIED, INTEGRATED or MERGED. No application tests are PASS yet; T001 evidence is recorded under `evidence/T001/`.
+Owner accepted the independent Judge CONDITIONAL GO direction on 2026-12-17 and authorized the Git baseline and T001 Foundation. Gates A-H and TDR-001..TDR-013 carry owner decisions (see `APPROVAL-GATES.md`, `docs/decisions/INDEX.md`); conditional requirements remain open and are not marked fulfilled. Baseline created 2026-12-17. On 2026-12-17 the owner accepted the T001 Judge verdict (PASS WITH NON-BLOCKING NOTES), authorized local integration of the reviewed T001 candidate and implementation of T002. T001 is integrated into local `main` at merge commit `76cd40cf12a2cc0cc523d11f5d8974eacb72e8ba` with integrated verification PASS (`evidence/T001/INTEGRATION-REPORT.md`). No remote exists; nothing was pushed; release is separate. Conditional/deferred items remain NOT RUN/open (see `context/BLOCKERS.md`).
 
 ## Tasks
 
 | Task | State | Owner (proposed) | Evidence / commit |
 |---|---|---|---|
-| T001 | REVIEW — independent Judge pending | A | Candidate `df03e7ea7d7c582a1442ab884aed5a7c5ca129f1` on branch `T001-builder-a` (base `3059489`); evidence `evidence/T001/REPORT.md`; self-approval prohibited |
-| T002 | BLOCKED | B | Not started (depends on T001) |
+| T001 | MERGED (local) — VERIFIED | A | Judge verdict PASS WITH NON-BLOCKING NOTES (owner accepted 2026-12-17); candidate `df03e7ea7d7c582a1442ab884aed5a7c5ca129f1` merged into `main` at `76cd40cf12a2cc0cc523d11f5d8974eacb72e8ba` preserving `540b278` + `f256b8b`; integrated verification PASS — `evidence/T001/INTEGRATION-REPORT.md`; no push/release |
+| T002 | READY — owner authorized 2026-12-17 (builder-b worktree to be created from integrated `main` `76cd40cf`) | B | Not started; depends on T001 (met) |
 | T003 | BLOCKED | B | Not started (depends on T002) |
 | T004 | BLOCKED | A | Not started (depends on T001) |
 | T005 | BLOCKED | A | Not started (depends on T004, T002) |
@@ -54,8 +54,16 @@ Owner accepted the independent Judge CONDITIONAL GO direction on 2026-12-17 and 
 | POC-04 | BLOCKED | A | Not started (depends on T003, T004, POC-01; NOT RUN) |
 | POC-05 | BLOCKED | A | Not started (depends on T002, POC-01; NOT RUN) |
 
+## Follow-up obligations (traceable)
+| ID | Obligation | Source | Owner | Status |
+|---|---|---|---|---|
+| OBL-01 | Expand `tests/contracts/module-boundaries.test.ts` to all `MODULE-BOUNDARIES.md` Rev 0.2 module rows, add negative cases for prohibited edges and remove the redundant ternary, before feature implementation | Judge J-03 (accepted by owner 2026-12-17) | next foundation/feature builder (planner assigns) | OPEN — tracked as BLK-09 |
+
 ## Notes on T001 transition
 T001 moved BLOCKED → READY → PLANNED → IN_PROGRESS after: owner gate/TDR decisions (2026-12-17), baseline commit `3059489`, Gate F baseline smoke checks, and owner authorization of T001. T001 is NOT VERIFIED: independent Judge review and owner merge approval are required. See `evidence/T001/` and the integration checkpoint.
+
+## Notes on T001 owner decision (2026-12-17)
+Owner accepted the independent Judge verdict PASS WITH NON-BLOCKING NOTES. J-01 (ESLint 10 nested-plugin peer warning) recorded in TDR-003 Rev 0.4; J-02 (`@types/node@24.19.5`) added to the TDR-003 Rev 0.4 pin table; J-03 recorded as OBL-01/BLK-09. CODEOWNERS limitation (BLK-04) and manual-only CI workflow stubs preserved. No deferred condition marked fulfilled.
 
 ## State machine
 BLOCKED → READY (prereqs/gates) → PLANNED (plan approved) → IN_PROGRESS → REVIEW → CHANGES_REQUESTED or VERIFIED → INTEGRATED → MERGED. Failure moves back to appropriate state with reason. Release separate. Record date, base/head SHA, test/evidence, reviewer findings and approval, never self-certified. This is engineering execution ledger, not a financial ledger.

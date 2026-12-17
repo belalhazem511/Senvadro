@@ -1,39 +1,90 @@
-# Checkpoint — integration owner / foundation transition
+# Checkpoint — integration owner — T001 integration
 
-- Current task: T001 Foundation handoff (foundation transition coordination)
-- Agent role: Integration Owner and Foundation Execution Coordinator
-- Timestamp: 2026-12-17
-- Model: DeepSeek V4.1 Flash Efficient (environment-provided; not pinned)
-- Workspace: `B:\SENVADRO\SENVADRO` (canonical); active task worktree `.worktrees/T001-builder-a`
-- Branch: `main` (integration docs) and `T001-builder-a` (candidate)
-- Baseline SHA: `3059489b723b4f30db80af73f4dcefcdc4752994`
-- T001 candidate SHA: `df03e7ea7d7c582a1442ab884aed5a7c5ca129f1`
-- Dependency versions: next 16.5.3, react/react-dom 19.3.1, typescript 5.9.3, eslint 10.17.0, eslint-config-next 16.5.3, vitest 5.1.2, @testing-library/react 16.3.3, @playwright/test 1.66.0, @types/react 19.3.4, @types/react-dom 19.3.0, @types/node 24.19.5 (flagged); Node v24.23.0, npm 11.21.3
+- Task ID: T001 Foundation — integration transition
+- Role: integration owner (sequential session; also acting as builder-b for T002 next)
+- Session: UNAVAILABLE
+- Timestamp: 2026-12-17T15:35:00+02:00
+- Phase: finalizing — T001 integration complete; T002 starting
+- Approved objective: Record owner acceptance of the T001 Judge verdict, integrate the reviewed T001 candidate into local `main`, verify the integrated head, and then implement T002 Design Tokens as builder-b on an isolated worktree.
+- Workspace: `B:\SENVADRO\SENVADRO` (canonical main); candidate `.worktrees/T001-builder-a`; next `.worktrees/T002-builder-b`
+- Branch: `main`
+- Base commit SHA: `3059489b723b4f30db80af73f4dcefcdc4752994`
+- Current commit SHA: T001 integrated head `76cd40cf12a2cc0cc523d11f5d8974eacb72e8ba` (before doc-update commit)
+- Model in use: DeepSeek V4.1 Flash Efficient (environment-provided; not pinned)
 
-## Modified files (combined session)
-- Judge remediation corrections: `docs/motion/ASSET-MANIFEST.md`, `docs/design/FIGMA-HANDOFF.md`, `docs/motion/ASSET-PIPELINE.md`, `docs/architecture/{ARCHITECTURE,DEPLOYMENT,RENDERING-STRATEGY}.md`, `docs/execution/{POC-PHASE,JUDGE-REVIEW-PACK,PARENT-PLANS,FILE-OWNERSHIP}.md`, `docs/decisions/TDR-{001,003,004,005,006,007,008,009,011,012,013}*.md`, `docs/product/REQUIREMENTS-TRACEABILITY.md`, `docs/research/creative-engineering/{PERFORMANCE-STRATEGY,SCENE-FEASIBILITY,3D-ASSET-PIPELINE}.md`, `docs/discovery/PHASE-00.2-DECISION-PACK.md` (historical label), `docs/execution/context/checkpoints/PHASE-00.2--planner.md` (historical label)
-- Owner decisions: `docs/execution/APPROVAL-GATES.md`, `docs/decisions/INDEX.md`
-- State/ledger/evidence: `docs/execution/PROJECT-STATE.md`, `docs/execution/context/{CURRENT-STATE,NEXT-ACTIONS,BLOCKERS}.md`, `docs/execution/LEDGER.md`, `docs/execution/reviews/pre-implementation/REMEDIATION-EVIDENCE.md`, `evidence/T001/PLAN.md`, `evidence/T001/JUDGE-HANDOFF.md`, this checkpoint, `.gitignore`
-- T001 candidate branch files: see `evidence/T001/REPORT.md` in branch
-- Judge original review files: NOT edited
+## Changed files
+- `docs/decisions/TDR-003-framework.md` — Rev 0.4: `@types/node 24.19.5` added to pin table (J-02); ESLint 10 nested-plugin peer risk recorded (J-01).
+- `docs/decisions/INDEX.md` — Rev 0.4: owner acceptance of T001 Judge verdict and dispositions J-01/J-02/J-03.
+- `docs/execution/context/BLOCKERS.md` — BLK-09 (OBL-01/J-03) added; BLK-08 resolved.
+- `docs/execution/LEDGER.md` — Rev 0.3: T001 MERGED (local)/VERIFIED; T002 READY owner authorized; OBL-01 recorded.
+- `docs/execution/PROJECT-STATE.md` — Rev 0.6.
+- `docs/execution/context/CURRENT-STATE.md`, `NEXT-ACTIONS.md` — updated for T001 integration and T002 start.
+- `tasks/T001-foundation.md`, `tasks/T002-design-tokens.md` — status recorded.
+- `evidence/T001/judge-review.md`, `docs/execution/context/checkpoints/T001--judge.md` — committed Judge-owned evidence from prior review.
+- `evidence/T001/INTEGRATION-REPORT.md` — new integrated verification report.
 
-## Commands executed (key)
-- Git: `git init -b main`, `git add -A`, `git commit` (baseline `3059489`), worktree create/remove smoke, branch refusal smoke, uncommitted preservation smoke, `git worktree add .worktrees/T001-builder-a -b T001-builder-a <base>`, candidate commit `df03e7e`
-- Registry: `npm view` for all pins and peers (verified 2026-12-17)
-- T001: `npm install`, `npm run lint`, `npm run typecheck`, `npm run test`, `npm run build`, `npm run test:e2e`, `npm run verify`, `powershell scripts/quality/verify.ps1`, `npx playwright install chromium`
+## Uncommitted changes
+- The doc updates listed above (committed after this checkpoint in the same session).
 
-## Actual results
-- Baseline commit and clean status PASS; Gate F baseline subset PASS (see REMEDIATION-EVIDENCE.md)
-- T001: all commands exit 0; 5 unit/contract tests PASS; 1 Playwright smoke PASS; build PASS
-- NOT RUN: live two-terminal ownership, real compaction recovery, live interruption; POC-01..05; production/feature tests; deployment
+## Completed steps
+1. Verified Git state: `main` at `540b278`, candidate `df03e7e` on clean `T001-builder-a`, no remote.
+2. Recorded owner decisions and dispositions (J-01/J-02 in TDR-003 Rev 0.4; J-03 as OBL-01/BLK-09); preserved CODEOWNERS limitation and manual-only CI stub limitations; no deferred condition marked fulfilled.
+3. Committed owner decision docs `f256b8b`.
+4. Merged reviewed candidate `df03e7ea7d7c582a1442ab884aed5a7c5ca129f1` into `main` with `git merge --no-ff` → `76cd40cf12a2cc0cc523d11f5d8974eacb72e8ba`; preserved `540b278` and `f256b8b`; no conflicts.
+5. Ran integrated verification on `76cd40cf`: `npm ci` (0, 377 packages, ESLint 10 peer warnings), `npm run lint` (0), `npm run typecheck` (0), `npm run test` (0, 2 files/5 tests), `npm run build` (0, Next 16.5.3 Turbopack, `/` + `/_not-found` static), `npm run test:e2e` (0, 1 Playwright smoke), `npm run verify` (0), `scripts/quality/verify.ps1` (0, "All quality checks passed."), `npm audit --json` (0, 0 vulnerabilities).
+6. Wrote `evidence/T001/INTEGRATION-REPORT.md`; updated ledger/state/blockers.
 
-## Remaining conditions
-- Independent Judge review of T001 (candidate `df03e7ea7d7c582a1442ab884aed5a7c5ca129f1`)
-- Owner merge decision for T001; no self-approval
-- CODEOWNERS handles (BLK-04 partial)
-- BLK-06 genuine-condition tests NOT RUN
-- Conditional TDR requirements assigned to later tasks/release (TDR-009 hosting verification before deployment, database provider before T022/T023, licenses before release, privacy/legal before analytics, email provider before T022/T037, auth/analytics conditions at T023-T036)
-- POC-01..05 not started
+## Unfinished steps
+1. Create `T002-builder-b` worktree from integrated `main`; implement T002; verify; commit candidate; write evidence/handoff/checkpoint; set T002 REVIEW in ledger by integration owner.
+2. T002 independent Judge review and owner merge decision.
 
-## Next exact executable step
-Hand `evidence/T001/JUDGE-HANDOFF.md` to an independent Judge session to review candidate `df03e7ea7d7c582a1442ab884aed5a7c5ca129f1` on branch `T001-builder-a` against base `3059489b723b4f30db80af73f4dcefcdc4752994`; Judge writes verdict; builder fixes findings; integration owner records and awaits owner merge approval. Do not start T002 or POC tasks in this session.
+## Specifications read
+- `AGENTS.md`, `docs/execution/PROJECT-STATE.md`, `context/CURRENT-STATE.md`, `context/NEXT-ACTIONS.md`, `context/BLOCKERS.md`
+- `evidence/T001/judge-review.md`, `evidence/T001/JUDGE-HANDOFF.md`, `evidence/T001/REPORT.md` (candidate branch), Judge and integration-owner checkpoints
+- `docs/execution/LEDGER.md`, `TASK-GRAPH.md`, `FILE-OWNERSHIP.md`, `APPROVAL-GATES.md`, `AGENT-WORKFLOW.md`, `INTEGRATION-STRATEGY.md`, `CONTINUITY-PROTOCOL.md`, `PLACEHOLDER-REGISTER.md`
+- `docs/decisions/TDR-003-framework.md`, `TDR-010-agent-isolation.md`, `docs/decisions/INDEX.md`
+- `tasks/T001-foundation.md`, `tasks/T002-design-tokens.md`
+- `.opencode/skills/{planning,implementation,code-review,finalizing}/SKILL.md`
+
+## Decisions applied
+- Owner accepted Judge verdict PASS WITH NON-BLOCKING NOTES; J-01/J-02 recorded in TDR-003 Rev 0.4; J-03 = OBL-01/BLK-09; CODEOWNERS and manual-only CI limitations preserved.
+- TDR-010: worktree isolation `.worktrees/<TASK-ID>-<role>` from integrated main.
+
+## Commands and exit codes
+- `git merge --no-ff df03e7e` → exit 0 (merge commit `76cd40cf`)
+- `npm ci --no-audit --no-fund` → exit 0 (377 packages)
+- `npm run lint` → exit 0
+- `npm run typecheck` → exit 0
+- `npm run test` → exit 0 (2 files, 5 tests)
+- `npm run build` → exit 0
+- `npm run test:e2e` → exit 0 (1 passed)
+- `npm run verify` → exit 0
+- `powershell.exe ... scripts/quality/verify.ps1` → exit 0
+- `npm audit --json` → exit 0 (0 vulnerabilities)
+
+## Test results
+- T001 integrated: PASS (unit 5/5, build, e2e 1/1, lint, typecheck, PS verify, audit 0).
+- GitHub-hosted Actions: NOT RUN (no remote/push).
+- Visual QA T001: NOT APPLICABLE (placeholder only).
+- BLK-06 live conditions: NOT RUN.
+- POC-01..05, performance, deployment: NOT RUN/deferred.
+
+## Review findings
+- J-01 MEDIUM non-blocking — accepted risk recorded in TDR-003 Rev 0.4.
+- J-02 LOW non-blocking — pin added to TDR-003 Rev 0.4.
+- J-03 LOW non-blocking — OBL-01/BLK-09 open.
+
+## Known defects
+- None blocking for T001. `README.md` Phase Zero wording remains outside T001 ownership.
+
+## Blockers
+- BLK-04 CODEOWNERS empty; BLK-06 live conditions NOT RUN; BLK-09 / OBL-01 open.
+
+## Exact next action
+- Create `.worktrees/T002-builder-b` with branch `T002-builder-b` from integrated `main`; read design specs; implement T002 tokens; verify; commit candidate; hand off to Judge.
+
+## Required approvals
+- T002 merge requires human owner approval after independent Judge review. No self-approval.
+
+## Skills to reload
+- `implementation`, `planning`, `code-review`, `finalizing`, `frontend-design`, `accessibility`
